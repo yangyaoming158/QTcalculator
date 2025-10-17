@@ -54,8 +54,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->btnSign->setProperty("buttonRole", "operator");
     ui->btnClear->setProperty("buttonRole", "operator");
     ui->btnDelet->setProperty("buttonRole", "operator");
-    // 假设您的 "CE" 按钮 objectName 是 btnClearEntry
-    // ui->btnClearEntry->setProperty("buttonRole", "operator");
+
+    ui->btnCE->setProperty("buttonRole", "operator");
 
     // 等于号按钮
     ui->btnEquals->setProperty("buttonRole", "equals");
@@ -335,7 +335,7 @@ void MainWindow::on_btnSign_clicked()
 
 void MainWindow::keyPressEvent(QKeyEvent *event)
 {
-    // 检查按下的键是否在我们的映射表中
+    // 检查按下的键是否在映射表中
     if (keyToButtonMap.contains(event->key())) {
         QPushButton *button = keyToButtonMap[event->key()];
 
@@ -353,15 +353,15 @@ void MainWindow::keyReleaseEvent(QKeyEvent *event)
     // event->isAutoRepeat() 用于过滤掉按键自动重复产生的释放事件
     if (keyToButtonMap.contains(event->key()) && !event->isAutoRepeat()) {
         // event->isAutoRepeat() 是一个重要的补充。
-        // 当用户长按一个键时，系统会先发送一个 press 事件，然后连续发送多个 press 和 release 的配对事件（自动重复）。
-        // 我们不希望在这些中间的 release 事件中触发逻辑，只关心用户真正松开手的那一次。
-        // isAutoRepeat() 会在自动重复产生的事件中返回 true，所以我们用 ! 来过滤掉它们。
+        // 当长按一个键时，系统会先发送一个 press 事件，然后连续发送多个 press 和 release 的配对事件（自动重复）。
+        // 我不希望在这些中间的 release 事件中触发逻辑，只关心真正松开手的那一次。
+        // isAutoRepeat() 会在自动重复产生的事件中返回 true，所以我用 ! 来过滤掉它们。
         QPushButton *button = keyToButtonMap[event->key()];
 
-        // 关键: 恢复按钮的视觉状态
+        // 恢复按钮的视觉状态
         button->setDown(false);
 
-        // 关键: 触发按钮的点击动画和信号
+        // 触发按钮的点击动画和信号
         // 这会执行所有连接到该按钮clicked()信号的槽函数
         button->animateClick();
     } else {
